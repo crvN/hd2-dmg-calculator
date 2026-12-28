@@ -25,3 +25,8 @@ export {
   stratagemWeaponsFrom,
   type WeaponGroup,
 } from "./catalogWeapons";
+export {
+  resolveWeaponSelection,
+  type WeaponChoice,
+  type WeaponSelection,
+} from "./weaponSelection";
