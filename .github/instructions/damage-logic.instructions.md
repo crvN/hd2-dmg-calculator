@@ -16,6 +16,7 @@ All of that math lives in plain TypeScript modules — never inside components.
 | `src/logic/damage/` | Game damage rules: armor, ballistic, explosive, shots-to-kill, the `calculateShot` pipeline |
 | `src/logic/weapons/` | Weapon-specific behavior: charge curves, `WeaponBehavior`, weapon → `WeaponShot` resolvers |
 | `src/logic/targets/` | Enemy body part → `TargetStats` resolvers |
+| `src/logic/sharing/` | Selection ↔ link parameters |
 | `src/logic/shared/` | Cross-cutting primitives only (clamping, number parsing) |
 | `src/data/` | Static game data tables, no functions |
 | `src/services/` | I/O boundary: persistence, URL state, remote data. Nothing pure belongs here |
