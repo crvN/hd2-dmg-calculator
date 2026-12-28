@@ -6,3 +6,4 @@ export {
   resolveWikiTarget,
   type ManualTargetFields,
 } from "./resolveTarget";
+export { targetChoiceFor, type TargetChoice } from "./targetSelection";
