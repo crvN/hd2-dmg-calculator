@@ -1,9 +1,12 @@
 import { AppHeader } from "./components/AppHeader";
+import { CopyLinkButton } from "./components/CopyLinkButton";
 import { EntryModeTabs } from "./components/EntryModeTabs";
+import { MissingItemsNote } from "./components/MissingItemsNote";
 import { ResultCard } from "./components/ResultCard";
 import { TargetCard } from "./components/TargetCard";
 import { WeaponCard } from "./components/WeaponCard";
 import { WikiDataNote } from "./components/WikiDataNote";
+import { useCopyLink } from "./hooks/useCopyLink";
 import { useShotCalculator } from "./hooks/useShotCalculator";
 import "./App.css";
 
@@ -12,12 +15,15 @@ export default function App() {
     entryMode,
     setEntryMode,
     outcome,
-    isMissingWeapon,
+    canShowResult,
+    shareSelection,
+    missing,
     catalogStatus,
     catalogDataVersion,
     targetCardProps,
     weaponCardProps,
   } = useShotCalculator();
+  const { copyStatus, copyLink } = useCopyLink(shareSelection);
 
   return (
     <div className="app">
@@ -33,7 +39,14 @@ export default function App() {
         <WeaponCard {...weaponCardProps} />
       </div>
 
-      {!isMissingWeapon && <ResultCard outcome={outcome} />}
+      {missing.length > 0 && <MissingItemsNote items={missing} />}
+      {canShowResult && (
+        <ResultCard outcome={outcome}>
+          {shareSelection && (
+            <CopyLinkButton status={copyStatus} onCopy={copyLink} />
+          )}
+        </ResultCard>
+      )}
     </div>
   );
 }

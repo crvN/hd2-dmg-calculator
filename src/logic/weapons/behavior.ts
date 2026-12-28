@@ -42,22 +42,28 @@ export type WeaponBehavior = {
   clampTuning: (tuning: WeaponTuning) => WeaponTuning;
   damageMultiplier: (tuning: WeaponTuning) => number;
   controlModel: (tuning: WeaponTuning) => WeaponControlModel;
+  /** Tuning worth carrying in a share link, or null when the weapon has none. */
+  sharedTuning: (tuning: WeaponTuning) => WeaponTuning | null;
 };
 
 const PLAIN_WEAPON: WeaponBehavior = {
   clampTuning: () => DEFAULT_WEAPON_TUNING,
   damageMultiplier: () => 1,
   controlModel: () => ({ kind: "none" }),
+  sharedTuning: () => null,
 };
 
 function chargedWeaponBehavior(
   weapon: CatalogWeapon,
   profile: ChargeProfile,
 ): WeaponBehavior {
+  const clampTuning = (tuning: WeaponTuning): WeaponTuning => ({
+    chargeSeconds: clampChargeSeconds(profile, tuning.chargeSeconds),
+  });
+
   return {
-    clampTuning: (tuning) => ({
-      chargeSeconds: clampChargeSeconds(profile, tuning.chargeSeconds),
-    }),
+    clampTuning,
+    sharedTuning: clampTuning,
 
     damageMultiplier: (tuning) =>
       chargeDamageMultiplier(profile, tuning.chargeSeconds),

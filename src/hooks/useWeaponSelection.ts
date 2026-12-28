@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
+import type { SharedSelection } from "../logic/sharing";
 import {
   DEFAULT_WEAPON_TUNING,
   groupWeaponsByKind,
   resolveManualWeapon,
+  resolveWeaponSelection,
   resolveWikiWeapon,
   weaponBehaviorFor,
   type WeaponTuning,
@@ -10,12 +12,18 @@ import {
 import type { DamageMode, EntryMode, WeaponShot } from "../types";
 import { useWeaponCatalog } from "./useWeaponCatalog";
 
-export function useWeaponSelection(entryMode: EntryMode) {
-  const { weapons, dataVersion, status } = useWeaponCatalog();
+export function useWeaponSelection(
+  entryMode: EntryMode,
+  linked: SharedSelection,
+) {
+  const { weapons, dataVersion, status, isLoading } = useWeaponCatalog();
 
   const [groupKind, setGroupKind] = useState("");
-  const [weaponId, setWeaponId] = useState("");
-  const [tuning, setTuning] = useState<WeaponTuning>(DEFAULT_WEAPON_TUNING);
+  const [weaponId, setWeaponId] = useState(linked.weaponId);
+  // Stays unclamped until the weapon loads: only its own behavior knows the limits.
+  const [tuning, setTuning] = useState<WeaponTuning>({
+    chargeSeconds: linked.chargeSeconds ?? 0,
+  });
 
   const [standardDmg, setStandardDmg] = useState("95");
   const [durableDmg, setDurableDmg] = useState("23");
@@ -26,17 +34,12 @@ export function useWeaponSelection(entryMode: EntryMode) {
 
   const weaponGroups = useMemo(() => groupWeaponsByKind(weapons), [weapons]);
 
-  const selectedGroup = useMemo(
-    () => weaponGroups.find((group) => group.kind === groupKind) ?? weaponGroups[0],
-    [weaponGroups, groupKind],
-  );
-
-  const selectedWeapon = useMemo(
+  const selection = useMemo(
     () =>
-      selectedGroup?.weapons.find((weapon) => weapon.id === weaponId) ??
-      selectedGroup?.weapons[0],
-    [selectedGroup, weaponId],
+      resolveWeaponSelection(weaponGroups, { groupKind, weaponId }, isLoading),
+    [weaponGroups, groupKind, weaponId, isLoading],
   );
+  const { group: selectedGroup, weapon: selectedWeapon } = selection;
 
   const behavior = useMemo(
     () => weaponBehaviorFor(selectedWeapon),
@@ -71,9 +74,18 @@ export function useWeaponSelection(entryMode: EntryMode) {
     setTuning(behavior.clampTuning({ chargeSeconds: seconds }));
   }
 
+  // A cache being refreshed may simply not have the chosen weapon yet.
+  const isAwaitingWeapon = selection.status === "loading" && isLoading;
+
   return {
     shot,
-    catalogStatus: status,
+    choice: {
+      weaponId: selectedWeapon?.id ?? weaponId,
+      chargeSeconds: behavior.sharedTuning(tuning)?.chargeSeconds ?? null,
+      isWeaponFound: selection.status === "found",
+      isWeaponUnknown: selection.status === "unknown",
+    },
+    catalogStatus: isAwaitingWeapon ? "loading" : status,
     catalogDataVersion: dataVersion,
     weaponCardProps: {
       entryMode,

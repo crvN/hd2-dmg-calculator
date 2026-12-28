@@ -9,6 +9,17 @@ Small React (Vite) app that estimates **how many hits** it takes to destroy a bo
 
 This is a fan helper; always double-check numbers against the wiki and in-game behavior.
 
+## Share links
+
+With the lists (not **Custom numbers**), the address follows your selection, and **Copy link** copies it. The parameters are:
+
+- `enemy` and `part`: the target and its body part.
+- `difficulty`: the difficulty level.
+- `weapon`: the weapon.
+- `charge`: charge time in seconds, only for weapons that charge.
+
+A link stores the selection, not the numbers: the calculation uses the current game data, so the result can change after an update. If something in a link is no longer in the data, the app names it and shows no result until you choose a replacement.
+
 ## Data sources
 
 - **Stratagem and primary weapons:** loaded in the browser from the [Helldivers 2 Data API](https://github.com/DionathaGoulart/Helldivers-api) by DionathaGoulart, based on [The Helldivers Wiki](https://helldivers.wiki.gg), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Backpacks and utility strikes (smoke, EMS) are left out. Mapped weapons are cached in `localStorage` for one day. If a refresh fails, the last saved data stays in use. The data is for non-commercial use. Weapon images are loaded from the API and belong to the game, not the CC license.

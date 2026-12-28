@@ -75,4 +75,16 @@ describe("weaponBehaviorFor", () => {
       weaponBehaviorFor(plainWeapon).clampTuning({ chargeSeconds: 9 }),
     ).toEqual(DEFAULT_WEAPON_TUNING);
   });
+
+  it("shares the clamped charge of a charged weapon", () => {
+    expect(
+      weaponBehaviorFor(chargedWeapon).sharedTuning({ chargeSeconds: 99 }),
+    ).toEqual({ chargeSeconds: 3 });
+  });
+
+  it("shares no tuning for a weapon without controls", () => {
+    expect(
+      weaponBehaviorFor(plainWeapon).sharedTuning({ chargeSeconds: 1 }),
+    ).toBeNull();
+  });
 });

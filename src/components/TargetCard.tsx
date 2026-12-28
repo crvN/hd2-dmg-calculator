@@ -102,6 +102,11 @@ export function TargetCard({ entryMode, manual, wiki }: TargetCardProps) {
               value={wiki.wikiPartId}
               onChange={(e) => wiki.onWikiPartChange(e.target.value)}
             >
+              {!wiki.wikiPartId && (
+                <option value="" disabled>
+                  Choose a body part
+                </option>
+              )}
               {wiki.partOptions.map((part) => (
                 <option key={part.id} value={part.id}>
                   {part.label}
