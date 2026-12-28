@@ -60,5 +60,6 @@ export function useWeaponCatalog() {
     weapons: state.catalog?.weapons ?? NO_WEAPONS,
     dataVersion: state.catalog?.dataVersion,
     status: catalogStatus(state),
+    isLoading,
   };
 }

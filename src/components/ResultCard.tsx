@@ -1,10 +1,12 @@
+import type { ReactNode } from 'react'
 import type { ShotOutcome } from '../types'
 
 type ResultCardProps = {
   outcome: ShotOutcome
+  children?: ReactNode
 }
 
-export function ResultCard({ outcome }: ResultCardProps) {
+export function ResultCard({ outcome, children }: ResultCardProps) {
   return (
     <section className="card result">
       <h2>Result</h2>
@@ -48,6 +50,7 @@ export function ResultCard({ outcome }: ResultCardProps) {
         Ballistic: floor( (Std×(1−D%) + Dur×D%) × armor mult ). Explosive: floor(Exp × armor mult × (1−resist)).
         Armor mult: AP &gt; armor → 100%, AP = armor → 65%, AP &lt; armor → 0%.
       </p>
+      {children}
     </section>
   )
 }

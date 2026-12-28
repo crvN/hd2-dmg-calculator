@@ -4,25 +4,30 @@ import {
   WIKI_FACTIONS,
   type WikiFactionId,
 } from "../data";
-import { DEFAULT_DIFFICULTY_LEVEL, DIFFICULTIES } from "../data/difficulties";
+import { DIFFICULTIES } from "../data/difficulties";
+import type { SharedSelection } from "../logic/sharing";
 import {
   formatHitPoints,
   partImageModels,
   partOptionLabel,
   resolveManualTarget,
   resolveWikiTarget,
+  targetChoiceFor,
 } from "../logic/targets";
 import type { EntryMode, TargetStats } from "../types";
 
-const INITIAL_FACTION: WikiFactionId = "terminids";
+export function useTargetSelection(
+  entryMode: EntryMode,
+  linked: SharedSelection,
+) {
+  const [initialChoice] = useState(() =>
+    targetChoiceFor(linked.enemyId, linked.partId),
+  );
 
-export function useTargetSelection(entryMode: EntryMode) {
-  const initialEnemies = enemiesForWikiFaction(INITIAL_FACTION);
-
-  const [factionId, setFactionId] = useState<WikiFactionId>(INITIAL_FACTION);
-  const [enemyId, setEnemyId] = useState(initialEnemies[0]?.id ?? "");
-  const [partId, setPartId] = useState(initialEnemies[0]?.parts[0]?.id ?? "");
-  const [difficulty, setDifficulty] = useState(DEFAULT_DIFFICULTY_LEVEL);
+  const [factionId, setFactionId] = useState(initialChoice.factionId);
+  const [enemyId, setEnemyId] = useState(initialChoice.enemyId);
+  const [partId, setPartId] = useState(initialChoice.partId);
+  const [difficulty, setDifficulty] = useState(linked.difficultyLevel);
 
   const [hp, setHp] = useState("100");
   const [durablePct, setDurablePct] = useState("30");
@@ -40,9 +45,7 @@ export function useTargetSelection(entryMode: EntryMode) {
   );
 
   const selectedPart = useMemo(
-    () =>
-      selectedEnemy?.parts.find((part) => part.id === partId) ??
-      selectedEnemy?.parts[0],
+    () => selectedEnemy?.parts.find((part) => part.id === partId),
     [selectedEnemy, partId],
   );
 
@@ -95,6 +98,13 @@ export function useTargetSelection(entryMode: EntryMode) {
 
   return {
     stats,
+    choice: {
+      enemyId,
+      partId,
+      difficultyLevel: difficulty,
+      isEnemyKnown: selectedEnemy !== undefined,
+      isPartKnown: selectedPart !== undefined,
+    },
     targetCardProps: {
       entryMode,
       manual: {
