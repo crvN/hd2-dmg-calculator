@@ -58,7 +58,11 @@ The view renders values. It never computes them.
 
 ## Styling and accessibility
 
-- Class names in `App.css`, kebab-case, semantic (`.result-card`, `.hitmarker--ricochet`). No inline style objects
-  for anything reusable.
+- Each component keeps its styles in a CSS Module beside it (`ResultCard.tsx` + `ResultCard.module.css`).
+  Class names are camelCase, semantic, and do not repeat the component name (`styles.breakdown`).
+- Shared building blocks live in `src/components/ui/` with their own modules. Reuse the component, never its module.
+- `index.css` holds only theme variables, base styles and small kebab-case text utilities (`muted`, `visually-hidden`).
+  `main.tsx` imports it before `App`, so a module can override a utility.
+- No inline style objects for anything reusable.
 - Every input has an associated `<label>`; selects and toggles are keyboard reachable.
 - Show the "cannot kill" case explicitly in the UI rather than rendering an empty or `Infinity` value.

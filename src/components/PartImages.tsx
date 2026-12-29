@@ -1,4 +1,5 @@
 import type { PartImageModel } from "../logic/targets";
+import styles from "./PartImages.module.css";
 
 type PartImagesProps = {
   images: PartImageModel[];
@@ -8,9 +9,9 @@ export function PartImages({ images }: PartImagesProps) {
   if (images.length === 0) return null;
 
   return (
-    <div className="part-images">
+    <div className={styles.images}>
       {images.map((image) => (
-        <figure key={image.src} className="part-image">
+        <figure key={image.src} className={styles.image}>
           <img
             src={image.src}
             srcSet={image.srcSet}

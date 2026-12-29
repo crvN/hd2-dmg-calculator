@@ -29,3 +29,31 @@ body {
 #root {
   min-height: 100vh;
 }
+
+.warn {
+  color: var(--warn);
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.fineprint {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  margin: 1rem 0 0;
+}
+
+.no-margin {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

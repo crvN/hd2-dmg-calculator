@@ -102,7 +102,7 @@ export function ChargeControls({ model, onSecondsChange }: ChargeControlsProps) 
           {model.baseStandardDamage} / {model.baseDurableDamage}
         </dd>
       </dl>
-      <p className="muted fineprint no-margin railgun-charge-meta">
+      <p className="muted fineprint no-margin">
         {model.percent}% charged, damage x{model.multiplier.toFixed(2)}.{" "}
         {model.percent >= model.explosionPercent
           ? "Overload (self-detonation risk)."

@@ -9,6 +9,7 @@ import { WikiDataNote } from "./components/WikiDataNote";
 import { useCopyLink } from "./hooks/useCopyLink";
 import { useShotCalculator } from "./hooks/useShotCalculator";
 import "./App.css";
+import styles from "./App.module.css";
 
 export default function App() {
   const {
@@ -26,7 +27,7 @@ export default function App() {
   const { copyStatus, copyLink } = useCopyLink(shareSelection);
 
   return (
-    <div className="app">
+    <div className={styles.app}>
       <AppHeader />
       <EntryModeTabs entryMode={entryMode} onChange={setEntryMode} />
 
@@ -34,7 +35,7 @@ export default function App() {
         <WikiDataNote status={catalogStatus} dataVersion={catalogDataVersion} />
       )}
 
-      <div className="grid">
+      <div className={styles.grid}>
         <TargetCard {...targetCardProps} />
         <WeaponCard {...weaponCardProps} />
       </div>
