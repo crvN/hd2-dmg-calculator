@@ -8,7 +8,7 @@ type CopyLinkButtonProps = {
 
 export function CopyLinkButton({ status, onCopy }: CopyLinkButtonProps) {
   return (
-    <div className={styles.copyLink}>
+    <div className={styles.root}>
       <button type="button" className={styles.button} onClick={onCopy}>
         {status === "copied" ? "Copied" : "Copy link"}
       </button>
