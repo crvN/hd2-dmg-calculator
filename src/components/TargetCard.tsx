@@ -132,7 +132,7 @@ export function TargetCard({ entryMode, manual, wiki }: TargetCardProps) {
           )}
           <PartImages images={wiki.partImages} />
           {wiki.selectedEnemy && (
-            <p className="muted fineprint wiki-enemy-link">
+            <p className="muted fineprint">
               <a
                 href={wiki.selectedEnemy.wikiUrl}
                 target="_blank"

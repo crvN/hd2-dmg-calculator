@@ -1,4 +1,5 @@
 import type { EntryMode } from "../types";
+import styles from "./EntryModeTabs.module.css";
 
 type EntryModeTabsProps = {
   entryMode: EntryMode;
@@ -7,12 +8,12 @@ type EntryModeTabsProps = {
 
 export function EntryModeTabs({ entryMode, onChange }: EntryModeTabsProps) {
   return (
-    <div className="tabs" role="tablist" aria-label="Input mode">
+    <div className={styles.tabs} role="tablist" aria-label="Input mode">
       <button
         type="button"
         role="tab"
         aria-selected={entryMode === "wiki"}
-        className={`tab ${entryMode === "wiki" ? "tab-active" : ""}`}
+        className={`${styles.tab} ${entryMode === "wiki" ? styles.active : ""}`}
         onClick={() => onChange("wiki")}
       >
         Wiki presets (WIP)
@@ -21,7 +22,7 @@ export function EntryModeTabs({ entryMode, onChange }: EntryModeTabsProps) {
         type="button"
         role="tab"
         aria-selected={entryMode === "manual"}
-        className={`tab ${entryMode === "manual" ? "tab-active" : ""}`}
+        className={`${styles.tab} ${entryMode === "manual" ? styles.active : ""}`}
         onClick={() => onChange("manual")}
       >
         Custom numbers

@@ -33,7 +33,7 @@ The view renders values. It never computes them.
 
 - Prefer `children` and slot props (`header`, `footer`) over boolean variants. Two booleans that control
   layout is the signal to split the component.
-- One component per file, named export matching the filename, in `src/components/`.
+- One component per file, named export matching the filename, in `src/components/` (shared ones in `ui/`).
 - A component should fit on one screen (~60 lines of JSX). Extract a child instead of scrolling.
 - Repeated JSX shapes (labelled input, stat row, hitmarker badge) become their own component the second time
   they appear.
@@ -58,7 +58,11 @@ The view renders values. It never computes them.
 
 ## Styling and accessibility
 
-- Class names in `App.css`, kebab-case, semantic (`.result-card`, `.hitmarker--ricochet`). No inline style objects
-  for anything reusable.
+- Each component keeps its styles in a CSS Module beside it (`ResultCard.tsx` + `ResultCard.module.css`).
+  Class names are camelCase, semantic, and do not repeat the component name (`styles.breakdown`); a wrapper with no better name is `root`.
+- Shared building blocks live in `src/components/ui/` with their own modules. Reuse the component, never its module.
+- `index.css` holds only theme variables, base styles and small kebab-case utilities (`muted`, `no-margin`).
+  `main.tsx` imports it before `App`, so a module can override a utility.
+- No inline style objects for anything reusable.
 - Every input has an associated `<label>`; selects and toggles are keyboard reachable.
 - Show the "cannot kill" case explicitly in the UI rather than rendering an empty or `Infinity` value.

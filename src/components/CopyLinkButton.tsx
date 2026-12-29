@@ -1,4 +1,5 @@
 import type { CopyStatus } from "../hooks/useCopyLink";
+import styles from "./CopyLinkButton.module.css";
 
 type CopyLinkButtonProps = {
   status: CopyStatus;
@@ -7,8 +8,8 @@ type CopyLinkButtonProps = {
 
 export function CopyLinkButton({ status, onCopy }: CopyLinkButtonProps) {
   return (
-    <div className="copy-link">
-      <button type="button" className="copy-link-button" onClick={onCopy}>
+    <div className={styles.root}>
+      <button type="button" className={styles.button} onClick={onCopy}>
         {status === "copied" ? "Copied" : "Copy link"}
       </button>
       <span role="status">

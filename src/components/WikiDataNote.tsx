@@ -1,5 +1,6 @@
 import { ENEMY_SNAPSHOT_DATE } from "../data";
 import type { WeaponCatalogStatus } from "../hooks/useWeaponCatalog";
+import styles from "./WikiDataNote.module.css";
 
 type WikiDataNoteProps = {
   status: WeaponCatalogStatus;
@@ -8,7 +9,7 @@ type WikiDataNoteProps = {
 
 export function WikiDataNote({ status, dataVersion }: WikiDataNoteProps) {
   return (
-    <div className="wiki-note muted">
+    <div className={`${styles.note} muted`}>
       <p className="no-margin">
         Weapons from the{" "}
         <a href="https://github.com/DionathaGoulart/Helldivers-api">

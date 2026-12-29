@@ -1,0 +1,9 @@
+.note {
+  font-size: 0.82rem;
+  margin: 0 0 1rem;
+  line-height: 1.45;
+}
+
+.note a {
+  color: var(--accent);
+}
